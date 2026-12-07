@@ -1,0 +1,248 @@
+@import "tailwindcss";
+
+/* ============ Design tokens (DESIGN.md §7) ============ */
+:root,
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --surface: #f2f2f0;
+  --ink: #111111;
+  --muted: #737373;
+  --line: #e5e5e5;
+  --glow: #f5b544;
+
+  /* theme toggle */
+  --tt-track: #ebebe8;
+  --tt-track-shade: rgb(0 0 0 / 0.12);
+  --tt-knob-top: #ffffff;
+  --tt-knob-bottom: #ecebe7;
+  --tt-dot: #2b2b2b;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #080808;
+  --surface: #171717;
+  --ink: #ffffff;
+  --muted: #999999;
+  --line: #292929;
+  --glow: #8e9bff;
+
+  --tt-track: #0d0d0d;
+  --tt-track-shade: rgb(0 0 0 / 0.7);
+  --tt-knob-top: #3a3a3e;
+  --tt-knob-bottom: #1d1d20;
+  --tt-dot: #eef0ff;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-glow: var(--glow);
+
+  --font-sans: var(--font-geist-sans), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-hand: var(--font-caveat), "Bradley Hand", cursive;
+
+  --text-display: clamp(44px, 7.2vw, 112px);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.045em;
+  --text-h2: clamp(32px, 4.5vw, 64px);
+  --text-h2--line-height: 1.02;
+  --text-h2--letter-spacing: -0.04em;
+  --text-label: 11px;
+  --text-label--line-height: 1.2;
+  --text-label--letter-spacing: 0.08em;
+
+  --radius-frame: 20px;
+  --radius-card: 16px;
+
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============ Base ============ */
+html {
+  background: var(--bg);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* No background on body: the plain page colour comes from <html>, so the
+   DNA canvas (fixed, behind everything) shows through. */
+body {
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ============ Custom cursor (components/chrome/Cursor.tsx) ============ */
+[data-cursor="custom"],
+[data-cursor="custom"] * {
+  cursor: none !important;
+}
+/* an open dialog sits in the browser's top layer, above the custom cursor:
+   use the normal cursor there and hide the custom one
+   (data-modal is set on <html> by ProjectDialog while it is open) */
+[data-modal] .cursor-layer {
+  opacity: 0;
+}
+[data-cursor="custom"][data-modal] dialog,
+[data-cursor="custom"][data-modal] dialog * {
+  cursor: auto !important;
+}
+[data-cursor="custom"][data-modal] dialog button,
+[data-cursor="custom"][data-modal] dialog a {
+  cursor: pointer !important;
+}
+
+/* over the dark menu panel the cursor flips colour so it stays visible */
+[data-menu] .cursor-layer {
+  filter: invert(1);
+}
+
+.cursor-ring[data-hover="true"] {
+  scale: 1.6;
+  background-color: color-mix(in srgb, var(--ink) 6%, transparent);
+  border-color: color-mix(in srgb, var(--ink) 25%, transparent);
+}
+
+/* ============ Headline intro (components/hero/RotatingHeadline.tsx) ============ */
+/* Plays from the HTML, before JavaScript: the first paint already animates. */
+@keyframes hero-condense {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+    transform: translateY(-30%) scaleY(1.25);
+  }
+}
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+    filter: blur(12px);
+  }
+}
+.hero-condense {
+  animation: hero-condense 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.hero-fade {
+  animation: hero-fade 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* ============ Hero gravity drop (components/hero/DropController.tsx) ============ */
+[data-drop-pending] [data-drop] {
+  visibility: hidden;
+}
+
+/* ============ Keyframes ============ */
+@keyframes scroll-dot {
+  0% { transform: translate(-50%, 0); opacity: 0; }
+  15% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate(-50%, 44px); opacity: 0; }
+}
+
+/* ============ Theme change: circular reveal from the toggle ============ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ============ Sections (components/sections) ============ */
+.section {
+  position: relative;
+  margin-inline: auto;
+  max-width: 1280px;
+  padding: 88px 20px;
+}
+@media (min-width: 768px) {
+  .section {
+    padding: 120px 40px;
+  }
+}
+
+/* Stack marquees: two rows drifting opposite ways, pausing on hover */
+.marquee {
+  animation: marquee 48s linear infinite;
+}
+.marquee[data-reverse="true"] {
+  animation-direction: reverse;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}
+
+/* ============ Menu (components/chrome/MenuOverlay.tsx) ============ */
+/* hovering one link dims the others */
+.menu-links:hover .menu-link:not(:hover) {
+  opacity: 0.35;
+}
+.menu-link {
+  transition: opacity 0.4s;
+}
+
+/* smooth in-page jumps (links, "back to top"), unless reduced motion */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ============ Fixed chrome (SiteHeader, BackToTop) ============ */
+.site-header {
+  transition:
+    translate 0.6s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.4s;
+}
+.site-header[data-shown="false"] {
+  translate: 0 -130%;
+  opacity: 0;
+}
+.back-to-top {
+  transition:
+    scale 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s;
+}
+.back-to-top[data-shown="false"] {
+  scale: 0.4;
+  opacity: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .site-header,
+  .back-to-top {
+    transition: opacity 0.2s;
+  }
+}

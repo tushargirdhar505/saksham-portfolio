@@ -1,0 +1,210 @@
+/* The Work folder (ProjectFolder.tsx). The folder is a dark object in both themes. */
+
+.wrap {
+  position: relative;
+  height: 320vh;
+}
+.sticky {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+.scene {
+  position: relative;
+  height: 100%;
+  display: grid;
+  place-items: center;
+}
+
+/* ---------- folder ---------- */
+.folder {
+  position: relative;
+  filter: drop-shadow(0 30px 40px rgb(0 0 0 / 0.28)) drop-shadow(0 6px 10px rgb(0 0 0 / 0.18));
+}
+.back {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.backArrow {
+  position: absolute;
+  left: 5%;
+  top: 17%;
+  width: 4%;
+  height: auto;
+  color: rgb(255 255 255 / 0.5);
+}
+.backMark {
+  position: absolute;
+  right: 6%;
+  top: 4.5%;
+  width: 3.2%;
+  color: rgb(255 255 255 / 0.75);
+}
+
+.front {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  transform-origin: 50% 100%;
+  text-align: left;
+  color: #e9e9ea;
+  container-type: inline-size;
+  cursor: pointer;
+  will-change: transform;
+}
+.front svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.frontText {
+  position: absolute;
+  left: 6.5%;
+  top: 37%;
+  display: flex;
+  flex-direction: column;
+  gap: 3cqi;
+}
+.meta {
+  font-size: max(10px, 2.6cqi);
+  letter-spacing: 0.01em;
+  color: rgb(233 233 234 / 0.72);
+}
+.meta i {
+  font-style: normal;
+  margin-inline: 0.5em;
+  opacity: 0.6;
+}
+.word {
+  font-size: 15.5cqi;
+  font-weight: 600;
+  line-height: 0.9;
+  letter-spacing: -0.055em;
+  color: #d8d8da;
+}
+.count {
+  position: absolute;
+  left: 6.5%;
+  bottom: 7%;
+  font: max(9px, 2cqi)/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgb(233 233 234 / 0.5);
+}
+.year {
+  position: absolute;
+  right: 6%;
+  bottom: 7%;
+  font-size: max(10px, 2.3cqi);
+  color: rgb(233 233 234 / 0.65);
+}
+.hint {
+  position: absolute;
+  bottom: 9vh;
+  font: 11px/1 var(--font-mono);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- cards ---------- */
+.card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  text-align: left;
+  will-change: transform;
+}
+.cardInner {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 18px 16px;
+  border-radius: 14px;
+  color: #1c1c1e;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 14px 30px rgb(0 0 0 / 0.22),
+    0 2px 6px rgb(0 0 0 / 0.12);
+  transition:
+    translate 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s;
+}
+.card[data-interactive="true"]:hover .cardInner,
+.card[data-interactive="true"]:focus-visible .cardInner {
+  translate: 0 -12px;
+  box-shadow:
+    0 1px 0 rgb(255 255 255 / 0.7) inset,
+    0 26px 44px rgb(0 0 0 / 0.28),
+    0 2px 6px rgb(0 0 0 / 0.12);
+}
+.card:focus-visible {
+  outline: none;
+}
+.card:focus-visible .cardInner {
+  outline: 2px solid var(--ink);
+  outline-offset: 4px;
+}
+.cardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+.cardNo {
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  color: #6b6b6b;
+}
+.cardBadge {
+  rotate: 3deg;
+  padding: 4px 7px;
+  font: 600 9px/1.2 var(--font-mono);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6a3b00;
+  background: #f6c75e;
+  border-radius: 2px;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.2);
+  max-width: 14ch;
+  text-align: center;
+}
+.cardTitle {
+  margin-top: auto;
+  font-size: clamp(19px, 1.9vw, 25px);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+}
+.cardKind {
+  margin-top: 6px;
+  font: 500 clamp(17px, 1.6vw, 21px)/1.05 var(--font-hand);
+  color: #2443b8;
+}
+.cardStack {
+  margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.cardStack span {
+  padding: 3px 8px;
+  font-size: 11px;
+  border: 1px solid rgb(0 0 0 / 0.18);
+  border-radius: 999px;
+}
+.cardOpen {
+  margin-top: 14px;
+  padding-top: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 500;
+  border-top: 1px solid rgb(0 0 0 / 0.1);
+}

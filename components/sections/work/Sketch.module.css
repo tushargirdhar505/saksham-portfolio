@@ -1,0 +1,72 @@
+/* The hand-drawn "how it works" sketch on a project card (Sketch.tsx).
+   Uses --print, --paper and --pen from the card it sits on. */
+
+.sketch {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.step {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.box {
+  display: inline-block;
+  padding: 5px 12px;
+  font: 600 21px/1.1 var(--font-hand);
+  border: 1.8px solid var(--print);
+  background: color-mix(in srgb, var(--paper) 80%, white);
+}
+.box[data-shape="0"] {
+  border-radius: 14px 9px 12px 7px / 9px 13px 8px 12px;
+}
+.box[data-shape="1"] {
+  border-radius: 7px 13px 8px 14px / 12px 8px 13px 9px;
+}
+.box[data-shape="2"] {
+  border-radius: 11px 7px 15px 9px / 8px 12px 9px 13px;
+}
+.box[data-shape="dashed"] {
+  border-style: dashed;
+  border-color: #c03a3a;
+  color: #c03a3a;
+  border-radius: 12px 8px 12px 9px;
+}
+.arrow {
+  margin-left: 22px;
+  width: 14px;
+  height: 22px;
+}
+.arrow svg,
+.branch svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.arrow path,
+.branch path {
+  fill: none;
+  stroke: var(--print);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.branch {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.branch svg {
+  width: 36px;
+  height: 12px;
+}
+.branch path {
+  stroke: #c03a3a;
+  stroke-dasharray: 4 3;
+}
+.branch path + path {
+  stroke-dasharray: none;
+}

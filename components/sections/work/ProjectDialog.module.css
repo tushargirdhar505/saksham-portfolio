@@ -1,0 +1,150 @@
+/* An opened project card (ProjectDialog.tsx). Paper colours in both themes. */
+
+.dialog {
+  width: min(960px, calc(100vw - 24px));
+  max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+.dialog::backdrop {
+  background: rgb(8 8 8 / 0.55);
+  backdrop-filter: blur(6px);
+}
+
+.card {
+  --print: #1c1c1e;
+  --pen: #2443b8;
+  --paper: #f3efe6;
+  position: relative;
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 20px;
+  color: var(--print);
+  background: var(--paper);
+  box-shadow: 0 40px 80px rgb(0 0 0 / 0.35);
+}
+.card[data-tone="1"] {
+  --paper: #e4ecf5;
+}
+.card[data-tone="2"] {
+  --paper: #e6efe0;
+}
+
+.close {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: 1px solid rgb(0 0 0 / 0.18);
+  transition: background 0.2s;
+}
+.close:hover {
+  background: rgb(0 0 0 / 0.06);
+}
+
+.no {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+.badge {
+  rotate: 2deg;
+  padding: 4px 8px;
+  color: #6a3b00;
+  background: #f6c75e;
+  border-radius: 2px;
+}
+.title {
+  margin-top: 14px;
+  max-width: 18ch;
+  font-size: clamp(30px, 4.6vw, 58px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+.kind {
+  margin-top: 8px;
+  font: 500 clamp(20px, 2.4vw, 30px)/1.1 var(--font-hand);
+  color: var(--pen);
+}
+
+.body {
+  margin-top: clamp(24px, 4vw, 44px);
+  display: grid;
+  gap: 36px;
+}
+@media (min-width: 820px) {
+  .body {
+    grid-template-columns: 1.35fr 1fr;
+    gap: 48px;
+  }
+}
+.hand {
+  margin-bottom: 14px;
+  font: 600 clamp(24px, 2.6vw, 32px)/1 var(--font-hand);
+  color: var(--pen);
+  text-decoration: underline wavy color-mix(in srgb, var(--pen) 45%, transparent);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.points li {
+  display: flex;
+  gap: 12px;
+  font-size: 16px;
+  line-height: 1.55;
+}
+.check {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  margin-top: 0.25em;
+  border: 1.5px solid var(--pen);
+  border-radius: 3px 2px 4px 2px;
+  font: 700 18px/1 var(--font-hand);
+  color: var(--pen);
+}
+.label {
+  margin-top: 28px;
+  margin-bottom: 10px;
+  font: 500 11px/1 var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #6b6b6b;
+}
+.stack {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stack li {
+  padding: 5px 12px;
+  font-size: 13px;
+  border: 1.5px solid var(--print);
+  border-radius: 999px 900px 999px 950px;
+}
+.note {
+  margin-top: 22px;
+  rotate: -2deg;
+  font: 500 24px/1.1 var(--font-hand);
+  color: var(--pen);
+}
